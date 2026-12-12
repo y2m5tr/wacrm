@@ -7,10 +7,16 @@ import {
 } from "./currency";
 
 describe("formatCurrency", () => {
+  // NOT: formatCurrency, Intl.NumberFormat(undefined, …) ile ÇALIŞMA ZAMANI
+  // locale'ini kullanır. Grup ayırıcı locale'e göre değişir (en-US "1,234",
+  // tr-TR "1.234"). Testler bu yüzden nokta/virgül ayrımına takılmaz — yalnız
+  // "binlik gruplama çalışıyor mu" doğrulanır.
+  const GROUPED_1234 = /1[.,]234/;
+
   it("formats whole amounts with no minor units", () => {
     // Use a non-breaking-space-tolerant check: Intl may insert NBSP.
     const out = formatCurrency(1234, "USD");
-    expect(out).toContain("1,234");
+    expect(out).toMatch(GROUPED_1234);
     expect(out).not.toContain(".00");
   });
 
@@ -30,13 +36,13 @@ describe("formatCurrency", () => {
     // Intl is lenient here — it uses the code as the symbol.
     const out = formatCurrency(1234, "ZZZ");
     expect(out).toContain("ZZZ");
-    expect(out).toContain("1,234");
+    expect(out).toMatch(GROUPED_1234);
   });
 
   it("never throws on a structurally invalid code (no DB CHECK on deals.currency)", () => {
     for (const bad of ["United States", "US", "USDD", "12", "u$d"]) {
       expect(() => formatCurrency(1234, bad)).not.toThrow();
-      expect(formatCurrency(1234, bad)).toContain("1,234");
+      expect(formatCurrency(1234, bad)).toMatch(GROUPED_1234);
     }
   });
 

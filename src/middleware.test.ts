@@ -138,3 +138,16 @@ describe("middleware — every dashboard route requires a session", () => {
     expect(new URL(res.headers.get("location")!).pathname).toBe("/login");
   });
 });
+
+it('shows setup and keeps APIs unavailable when Supabase is missing', async () => {
+  vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', '')
+  try {
+    const page = await middleware(new NextRequest('http://localhost:3005/'))
+    expect(page.status).toBe(200)
+    expect(await page.text()).toContain('Bağlantı bekleniyor')
+    const api = await middleware(new NextRequest('http://localhost:3005/api/whatsapp/webhook'))
+    expect(api.status).toBe(503)
+  } finally {
+    vi.unstubAllEnvs()
+  }
+})

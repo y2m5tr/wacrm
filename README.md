@@ -114,7 +114,7 @@ cp .env.local.example .env.local   # fill in Supabase + Meta creds
 npm run dev
 ```
 
-Open <http://localhost:3000>. You'll be redirected to `/login` (or
+Open <http://localhost:3005>. You'll be redirected to `/login` (or
 `/dashboard` if already signed in).
 
 The UI ships in English, Korean, Brazilian Portuguese and Spanish — set
@@ -191,7 +191,7 @@ Key pages:
   App or several; how `META_APP_SECRET` takes a comma-separated list
 - [Auth emails](./docs/auth-emails.md) — what Supabase must allow so
   confirmation and password-reset links come back to *your* domain
-  instead of `localhost:3000`, and how `/auth/callback` handles them
+  instead of `localhost:3005`, and how `/auth/callback` handles them
 
 ## Stack
 
